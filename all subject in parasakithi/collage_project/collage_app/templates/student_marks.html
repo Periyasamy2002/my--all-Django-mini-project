@@ -1,0 +1,438 @@
+{% extends 'admin_panel.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks</title>
+    {% block body %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'mark_from.css' %}">
+<title>Student Marks Entry</title>
+</head>
+<head>
+   
+    
+</head>
+
+<body>
+    <div class="body1">
+    <h1>Enter Student Marks</h1>
+    
+    <form method="post" action="{% url 'save_marks' %}">
+        {% csrf_token %}
+        
+        <h2>Student Details</h2>
+        <label>Name:</label> 
+        <input type="text" name="name" required><br>
+
+        <label>Roll Number:</label> 
+        <input type="text" name="roll_number" required><br>
+
+        <label>Date of Birth:</label> 
+        <input type="date" name="dob" required><br>
+<div class="contenar">
+        <h2>First Semester Mark</h2>
+<div class="subject">
+    <label>General Tamil Paper 1:</label> 
+    <input type="number" name="general_tamil_paper_1">
+</div>
+<div class="subject">
+    <label>General English Paper 1:</label> 
+    <input type="number" name="general_english_paper_1">
+</div>
+<div class="subject">
+    <label>Digital Principles and Computer Organization:</label> 
+    <input type="number" name="digital_principles_and_computer_organization">
+</div>
+<div class="subject">
+    <label>Programming in C:</label> 
+    <input type="number" name="programming_in_c">
+</div>
+<div class="subject">
+    <label>C Programming Lab:</label> 
+    <input type="number" name="c_programming_lab">
+</div>
+<div class="subject">
+    <label>Algebra and Differential Equations:</label> 
+    <input type="number" name="algebra_and_differential_equations">
+</div>
+<div class="subject">
+    <label>Environmental Studies:</label> 
+    <input type="number" name="environmental_studies">
+</div>
+</div>
+
+<div class="contenar">
+<h2>Second Semester Mark</h2>
+<div class="subject">
+    <label>General Tamil Paper 2:</label> 
+    <input type="number" name="general_tamil_paper_2">
+</div>
+<div class="subject">
+    <label>General English Paper 2:</label> 
+    <input type="number" name="general_english_paper_2">
+</div>
+<div class="subject">
+    <label>Microprocessors:</label> 
+    <input type="number" name="microprocessors">
+</div>
+<div class="subject">
+    <label>Object Oriented Programming with C++:</label> 
+    <input type="number" name="object_oriented_programming_cpp">
+</div>
+<div class="subject">
+    <label>Object Oriented Programming Using C++ Lab:</label> 
+    <input type="number" name="object_oriented_programming_cpp_lab">
+</div>
+<div class="subject">
+    <label>Discrete Mathematics:</label> 
+    <input type="number" name="discrete_mathematics">
+</div>
+<div class="subject">
+    <label>Value Education:</label> 
+    <input type="number" name="value_education">
+</div>
+</div>
+
+<div class="contenar">
+<h2>Third Semester Mark</h2>
+<div class="subject">
+    <label>General Tamil Paper 3:</label> 
+    <input type="number" name="general_tamil_paper_3">
+</div>
+<div class="subject">
+    <label>General English Paper 3:</label> 
+    <input type="number" name="general_english_paper_3">
+</div>
+<div class="subject">
+    <label>Programming in Java:</label> 
+    <input type="number" name="programming_in_java">
+</div>
+<div class="subject">
+    <label>System Programming and Operating System:</label> 
+    <input type="number" name="system_programming_and_operating_system">
+</div>
+<div class="subject">
+    <label>Java Programming Lab:</label> 
+    <input type="number" name="java_programming_lab">
+</div>
+<div class="subject">
+    <label>Probability and Statistics:</label> 
+    <input type="number" name="probability_and_statistics">
+</div>
+<div class="subject">
+    <label>Numerical Skills:</label> 
+    <input type="number" name="numerical_skills">
+</div>
+<div class="subject">
+    <label>Yoga:</label> 
+    <input type="number" name="yoga">
+</div>
+</div>
+
+<div class="contenar">
+<h2>Fourth Semester Mark</h2>
+<div class="subject">
+    <label>General Tamil Paper 4:</label> 
+    <input type="number" name="general_tamil_paper_4">
+</div>
+<div class="subject">
+    <label>General English Paper 4:</label> 
+    <input type="number" name="general_english_paper_4">
+</div>
+<div class="subject">
+    <label>Web Programming:</label> 
+    <input type="number" name="web_programming">
+</div>
+<div class="subject">
+    <label>Web Programming Lab:</label> 
+    <input type="number" name="web_programming_lab">
+</div>
+<div class="subject">
+    <label>Data Structures:</label> 
+    <input type="number" name="data_structures">
+</div>
+<div class="subject">
+    <label>Operations Research:</label> 
+    <input type="number" name="operations_research">
+</div>
+<div class="subject">
+    <label>Quantitative Aptitude:</label> 
+    <input type="number" name="quantitative_aptitude">
+</div>
+<div class="subject">
+    <label>NSS:</label> 
+    <input type="number" name="nss">
+</div>
+<div class="subject">
+    <label>Computer for Digital Era:</label> 
+    <input type="number" name="computer_for_digital_era">
+</div>
+<div class="subject">
+    <label>Office Automation:</label> 
+    <input type="number" name="office_automation">
+</div>
+</div>
+
+<div class="contenar">
+<h2>Fifth Semester Mark</h2>
+<div class="subject">
+    <label>Relational Database Management System:</label> 
+    <input type="number" name="relational_database_management_system">
+</div>
+<div class="subject">
+    <label>Computer Network:</label> 
+    <input type="number" name="computer_network">
+</div>
+<div class="subject">
+    <label>Web Programming with PHP:</label> 
+    <input type="number" name="web_programming_with_php">
+</div>
+<div class="subject">
+    <label>Multimedia and Its Application:</label> 
+    <input type="number" name="multimedia_and_its_application">
+</div>
+<div class="subject">
+    <label>Desktop Publishing Using Photoshop:</label> 
+    <input type="number" name="desktop_publishing_using_photoshop">
+</div>
+</div>
+<br>
+<button type="submit">Save Marks</button>
+
+
+    {% if students %}
+    <!-- Table 1: Student Details & Semester 1 Subjects -->
+    <h2>Student Details & Semester 1 Subjects</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Student ID</th>
+                <th>DOB</th>
+                <th>General Tamil Paper 1</th>
+                <th>General English Paper 1</th>
+                <th>Digital Principles and Computer Organization</th>
+                <th>Programming in C</th>
+                <th>C Programming Lab</th>
+                <th>Algebra and Differential Equations</th>
+                <th>Environmental Studies</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.dob }}</td>
+                {% with student.result_set.first as result %}
+                    {% if result %}
+                        <td>{{ result.general_tamil_paper_1 }}</td>
+                        <td>{{ result.general_english_paper_1 }}</td>
+                        <td>{{ result.digital_principles_and_computer_organization }}</td>
+                        <td>{{ result.programming_in_c }}</td>
+                        <td>{{ result.c_programming_lab }}</td>
+                        <td>{{ result.algebra_and_differential_equations }}</td>
+                        <td>{{ result.environmental_studies }}</td>
+                        <td>
+                            <a href="{% url 'update_marks' student.student_id %}">Update</a> |
+                            <a href="{% url 'delete_student' student.student_id %}" onclick="return confirm('Are you sure?');">Delete</a>
+                        </td>
+                    {% else %}
+                        <td colspan="7">No marks available</td>
+                    {% endif %}
+                {% endwith %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Table 2: Semester 2 Subjects -->
+    <h2>Semester 2 Subjects</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Student ID</th>
+                <th>General Tamil Paper 2</th>
+                <th>General English Paper 2</th>
+                <th>Microprocessors</th>
+                <th>Object Oriented Programming with C++</th>
+                <th>Object Oriented Programming Using C++ Lab</th>
+                <th>Discrete Mathematics</th>
+                <th>Value Education</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.student_id }}</td>
+                {% with student.result_set.first as result %}
+                    {% if result %}
+                        <td>{{ result.general_tamil_paper_2 }}</td>
+                        <td>{{ result.general_english_paper_2 }}</td>
+                        <td>{{ result.microprocessors }}</td>
+                        <td>{{ result.object_oriented_programming_with_cpp }}</td>
+                        <td>{{ result.object_oriented_programming_using_cpp_lab }}</td>
+                        <td>{{ result.discrete_mathematics }}</td>
+                        <td>{{ result.value_education }}</td>
+                        <td>
+                            <a href="{% url 'update_marks' student.student_id %}">Update</a> |
+                            <a href="{% url 'delete_student' student.student_id %}" onclick="return confirm('Are you sure?');">Delete</a>
+                        </td>
+                    {% else %}
+                        <td colspan="7">No marks available</td>
+                    {% endif %}
+                {% endwith %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Table 3: Semester 3 Subjects -->
+    <h2>Semester 3 Subjects</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Student ID</th>
+                <th>General Tamil Paper 3</th>
+                <th>General English Paper 3</th>
+                <th>Programming in Java</th>
+                <th>System Programming and Operating System</th>
+                <th>Java Programming Lab</th>
+                <th>Probability and Statistics</th>
+                <th>Numerical Skills</th>
+                <th>Yoga</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.student_id }}</td>
+                {% with student.result_set.first as result %}
+                    {% if result %}
+                        <td>{{ result.general_tamil_paper_3 }}</td>
+                        <td>{{ result.general_english_paper_3 }}</td>
+                        <td>{{ result.programming_in_java }}</td>
+                        <td>{{ result.system_programming_and_operating_system }}</td>
+                        <td>{{ result.java_programming_lab }}</td>
+                        <td>{{ result.probability_and_statistics }}</td>
+                        <td>{{ result.numerical_skills }}</td>
+                        <td>{{ result.yoga }}</td>
+                        <td>
+                            <a href="{% url 'update_marks' student.student_id %}">Update</a> |
+                            <a href="{% url 'delete_student' student.student_id %}" onclick="return confirm('Are you sure?');">Delete</a>
+                        </td>
+                    {% else %}
+                        <td colspan="8">No marks available</td>
+                    {% endif %}
+                {% endwith %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Table 4: Semester 4 Subjects -->
+    <h2>Semester 4 Subjects</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Student ID</th>
+                <th>General Tamil Paper 4</th>
+                <th>General English Paper 4</th>
+                <th>Web Programming</th>
+                <th>Web Programming Lab</th>
+                <th>Data Structures</th>
+                <th>Operations Research</th>
+                <th>Quantitative Aptitude</th>
+                <th>NSS</th>
+                <th>Computer for Digital Era</th>
+                <th>Office Automation</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.student_id }}</td>
+                {% with student.result_set.first as result %}
+                    {% if result %}
+                        <td>{{ result.general_tamil_paper_4 }}</td>
+                        <td>{{ result.general_english_paper_4 }}</td>
+                        <td>{{ result.web_programming }}</td>
+                        <td>{{ result.web_programming_lab }}</td>
+                        <td>{{ result.data_structures }}</td>
+                        <td>{{ result.operations_research }}</td>
+                        <td>{{ result.quantitative_aptitude }}</td>
+                        <td>{{ result.nss }}</td>
+                        <td>{{ result.computer_for_digital_era }}</td>
+                        <td>{{ result.office_automation }}</td>
+                        <td>
+                            <a href="{% url 'update_marks' student.student_id %}">Update</a> |
+                            <a href="{% url 'delete_student' student.student_id %}" onclick="return confirm('Are you sure?');">Delete</a>
+                        </td>
+                    {% else %}
+                        <td colspan="10">No marks available</td>
+                    {% endif %}
+                {% endwith %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Table 5: Semester 5 Subjects -->
+    <h2>Semester 5 Subjects</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Student ID</th>
+                <th>Relational Database Management System</th>
+                <th>Computer Network</th>
+                <th>Web Programming with PHP</th>
+                <th>Multimedia and Its Application</th>
+                <th>Desktop Publishing Using Photoshop</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.student_id }}</td>
+                {% with student.result_set.first as result %}
+                    {% if result %}
+                        <td>{{ result.relational_database_management_system }}</td>
+                        <td>{{ result.computer_network }}</td>
+                        <td>{{ result.web_programming_with_php }}</td>
+                        <td>{{ result.multimedia_and_its_application }}</td>
+                        <td>{{ result.desktop_publishing_using_photoshop }}</td>
+                        <td>
+                            <a href="{% url 'update_marks' student.student_id %}">Update</a> |
+                            <a href="{% url 'delete_student' student.student_id %}" onclick="return confirm('Are you sure?');">Delete</a>
+                        </td>
+                    {% else %}
+                        <td colspan="5">No marks available</td>
+                    {% endif %}
+                {% endwith %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No students found.</p>
+{% endif %}
+</div>
+{% endblock %}
+
+</body>
+</html>

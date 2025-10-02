@@ -1,0 +1,65 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'personal_updata.css'%}">
+
+<!-- update_form.html -->
+<h1>Update Personal Details</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <label>Roll Number:</label>
+    <input type="text" name="roll_number" value="{{ record.roll_number }}" required><br><br>
+
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ record.name }}" required><br><br>
+
+    <label>Programme:</label>
+    <input type="text" name="programme" value="{{ record.programme }}" required><br><br>
+
+    <label>Date of Birth:</label>
+    <input type="date" name="dob" value="{{ record.dob }}" required><br><br>
+
+    <label>Gender:</label>
+    <select name="gender" required>
+        <option value="Male" {% if record.gender == 'Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if record.gender == 'Female' %}selected{% endif %}>Female</option>
+        <option value="Other" {% if record.gender == 'Other' %}selected{% endif %}>Other</option>
+    </select><br><br>
+
+    <label>Blood Group:</label>
+    <select name="blood_group" required>
+        <option value="A+" {% if record.blood_group == 'A+' %}selected{% endif %}>A+</option>
+        <option value="A-" {% if record.blood_group == 'A-' %}selected{% endif %}>A-</option>
+        <option value="B+" {% if record.blood_group == 'B+' %}selected{% endif %}>B+</option>
+        <option value="B-" {% if record.blood_group == 'B-' %}selected{% endif %}>B-</option>
+        <option value="O+" {% if record.blood_group == 'O+' %}selected{% endif %}>O+</option>
+        <option value="O-" {% if record.blood_group == 'O-' %}selected{% endif %}>O-</option>
+        <option value="AB+" {% if record.blood_group == 'AB+' %}selected{% endif %}>AB+</option>
+        <option value="AB-" {% if record.blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+    </select><br><br>
+
+    <label>Phone Number:</label>
+    <input type="text" name="phone_number" value="{{ record.phone_number }}" required><br><br>
+
+    <label>Address:</label>
+    <textarea name="address" required>{{ record.address }}</textarea><br><br>
+
+    <label>Mother's Name:</label>
+    <input type="text" name="mother_name" value="{{ record.mother_name }}" required><br><br>
+
+    <label>Father's Name:</label>
+    <input type="text" name="father_name" value="{{ record.father_name }}" required><br><br>
+
+    <label>Email ID:</label>
+    <input type="email" name="email_id" value="{{ record.email_id }}" required><br><br>
+
+    <label>Profile Image:</label>
+    <input type="file" name="profile_image"><br><br>
+    {% if record.profile_image %}
+        <img src="{{ record.profile_image.url }}" alt="Profile Image" width="50"><br><br>
+    {% endif %}
+
+    <button type="submit">Update</button>
+</form>
+
+<a href="{% url 'personal_form' %}">Back to Personal Details</a>

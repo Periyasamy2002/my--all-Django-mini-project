@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+{% extends 'navbar_2.html' %}
+{% load static %}  <!-- Load Static Files -->
+
+{% block title %} Student Result {% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{% static 'student_result.css' %}">
+
+    
+</head>
+<body>
+    <div class="body1">
+    <form method="POST">
+        {% csrf_token %}
+        <h2>Check Student Result</h2>
+        <label for="roll_number">Roll Number:</label>
+        <input type="text" id="roll_number" name="roll_number" required>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required>
+
+        <label for="semester">Semester:</label>
+        <select id="semester" name="semester" style="color: black;" required>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+        </select>
+
+        <button type="submit">Check Result</button>
+    </form>
+
+    {% if result %}
+        <h3 style="color: aliceblue;">Result for {{ result.student.name }} ({{ result.student.student_id }})</h3>
+        
+        <p class="status {% if status == 'Fail' %}fail{% else %}pass{% endif %}">
+            Status: <strong>{{ status }}</strong>
+        </p>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+            {% for subject, marks in subjects.items %}
+            <tr>
+                <td>{{ subject }}</td>
+                <td class="{% if marks is not None and marks < 40 %}marks-fail{% endif %}">
+                    {{ marks }}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    {% elif error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+</div>
+    {% endblock %}
+</body>
+</html>
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result</title>
+</head>
+<body>
+    <h2>Check Student Result</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="roll_number">Roll Number:</label>
+        <input type="text" id="roll_number" name="roll_number" required>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required>
+
+        <label for="semester">Semester:</label>
+        <select id="semester" name="semester" required>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+        </select>
+
+        <button type="submit">Check Result</button>
+    </form>
+
+    {% if result %}
+        <h3>Result for {{ result.student.name }} ({{ result.student.student_id }})</h3>
+        
+        <p>Status: 
+            <strong style="color: {% if status == 'Fail' %}red{% else %}green{% endif %};">
+                {{ status }}
+            </strong>
+        </p>
+
+        <table border="1">
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+            {% for subject, marks in subjects.items %}
+            <tr>
+                <td>{{ subject }}</td>
+                <td style="color: {% if marks is not None and marks < 40 %}red{% else %}black{% endif %};">
+                    {{ marks }}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    {% elif error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html> -->

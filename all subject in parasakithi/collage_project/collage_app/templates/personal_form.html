@@ -1,0 +1,131 @@
+{% extends 'admin_panel.html' %}
+<!DOCTYPE html>
+<html>
+
+{% block body %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'personal-form.css' %}">
+
+</head>
+<body>
+<div class="container">
+    <!-- personal_form.html -->
+<h1>Personal Details Form</h1>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="conter">
+    <label>Roll Number:</label>
+    <input type="text" name="roll_number" required><br><br>
+
+    <label>Name:</label>
+    <input type="text" name="name" required><br><br>
+
+    <label>Programme:</label>
+    <input type="text" name="programme" required><br><br>
+
+    <label>Date of Birth:</label>
+    <input type="date" name="dob" required><br><br>
+
+    <label>Gender:</label>
+    <select name="gender" required>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select><br><br>
+
+    <label>Blood Group:</label>
+    <select name="blood_group" required>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+    </select><br><br>
+
+    <label>Phone Number:</label>
+    <input type="text" name="phone_number" required><br><br>
+
+    <label>Address:</label>
+    <textarea name="address" required></textarea><br><br>
+
+    <label>Mother's Name:</label>
+    <input type="text" name="mother_name" required><br><br>
+
+    <label>Father's Name:</label>
+    <input type="text" name="father_name" required><br><br>
+
+    <label>Email ID:</label>
+    <input type="email" name="email_id" required><br><br>
+
+    <label>Profile Image:</label>
+    <input type="file" name="profile_image"><br><br>
+
+</div>
+    <button type="submit">Save</button>
+</form>
+</div>
+<div class="container1">
+<h2>Existing Personal Details</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Roll Number</th>
+            <th>Name</th>
+            <th>Programme</th>
+            <th>Date of Birth</th>
+            <th>Gender</th>
+            <th>Blood Group</th>
+            <th>Phone Number</th>
+            <th>Address</th>
+            <th>Mother's Name</th>
+            <th>Father's Name</th>
+            <th>Email ID</th>
+            <th>Profile Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+        <tr>
+            <td>{{ record.roll_number }}</td>
+            <td>{{ record.name }}</td>
+            <td>{{ record.programme }}</td>
+            <td>{{ record.dob }}</td>
+            <td>{{ record.gender }}</td>
+            <td>{{ record.blood_group }}</td>
+            <td>{{ record.phone_number }}</td>
+            <td>{{ record.address }}</td>
+            <td>{{ record.mother_name }}</td>
+            <td>{{ record.father_name }}</td>
+            <td>{{ record.email_id }}</td>
+            <td>
+                {% if record.profile_image %}
+                    <img src="{{ record.profile_image.url }}" alt="Profile Image" width="50">
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+            <td class="action-buttons">
+                <a href="{% url 'update_record' record.id %}">
+                    <button>Update</button>
+                </a>
+                <a href="{% url 'delete_record' record.id %}">
+                    <button>Delete</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+       
+</div> 
+
+<!-- JavaScript for Handling Actions -->
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% load static %}
+
+<!-- navbar.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'navbar.css' %}">
+</head>
+<body>
+    <h1>navbar</h1>
+    <nav>
+        <ul>
+            <li><a href="{% url 'home.html' %}">Home</a></li>
+            <li><a href="{% url 'saran' %}">Saran</a></li>
+        </ul>
+   
+    <main>
+        {% block content %}
+        <!-- Content from child templates will be inserted here -->
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Your Company</p>
+    </footer>
+</body> 
+</html>

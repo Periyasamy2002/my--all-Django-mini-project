@@ -1,0 +1,77 @@
+{% extends 'navbar_2.html' %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+   
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Result</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+{% block body %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'attendance_result.css' %}">
+
+<body>
+<div class="body2">
+    <div class="container">
+        <h2>Check Attendance</h2>
+
+        <!-- Attendance Form -->
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br><br>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" required><br><br>
+
+            <button type="submit">Check Attendance</button>
+        </form>
+
+        <!-- If no attendance data found, show error -->
+        {% if error_message %}
+        <p style="color: red;">{{ error_message }}</p>
+        {% else %}
+    </div>   <!-- Attendance Result Section -->
+    <div class="container2">
+        <h3>Attendance Details</h3>
+
+        <div class="attendance-details">
+            {% for attendance in attendance_list %}
+            <p><strong>Name:</strong> {{ attendance.name }}</p>
+            <p><strong>Date of Birth:</strong> {{ attendance.date_of_birth }}</p>
+            <p><strong>Programme:</strong> {{ attendance.programme }}</p>
+            <p><strong>Attended Days:</strong> {{ attendance.attended_days }}</p>
+
+            
+
+            <p><strong>Attendance Percentage:</strong> {{ attendance.percentage }}%</p>
+
+            {% if attendance.is_eligible_for_exam %}
+            <p>You are eligible for the exam!</p>
+            {% else %}
+            <p>You are not eligible for the exam.</p>
+            {% endif %}
+            <div class="skill">
+                <div class="subject">Attendance</div>
+            <div class="progress-bar" value="{{ attendance.percentage }}%" >
+                <div class="progress-line" style="max-width: {{ attendance.percentage }}%"></div>
+            </div>
+            {% endfor %}
+
+            <!-- Display chart -->
+           
+        </div>
+        {% endif %}
+    </div>
+    </div>
+
+    {% endblock %}
+</div>
+</body>
+
+</html>

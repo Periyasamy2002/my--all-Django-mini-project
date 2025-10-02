@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smarket</title>
+</head>
+<body>
+    <h1>Welcome to our Supermarket !!!</h1>
+    <br><br><br>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro exercitationem possimus soluta obcaecati cumque! Molestiae earum rerum qui,
+         excepturi numquam libero voluptatem. Ullam fuga modi inventore quasi nobis laboriosam veritatis.</p>
+    <br><br><br>
+    <a href ='/signup' id="sign-up-button"  style="margin-left: 20px;">Sign Up</a>
+    <a href ='/signin' id="sign-in-button" style="margin-left: 20px;" >Sign in</a>
+</body>
+
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js'></script>
+<script>
+    $(document).ready(function(){
+        
+        $("#sign-up-button").click(function(){
+            
+            window.location.href = '/signup';
+        });
+
+       
+        $("#sign-in-button").click(function(){
+           
+            window.location.href = '/signin'; 
+        });
+    });
+</script>
+
+</html>

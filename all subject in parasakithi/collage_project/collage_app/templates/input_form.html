@@ -1,0 +1,93 @@
+{% extends 'admin_panel.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extracurricular Activity Form</title>
+</head>
+{% block body %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'input-form.css' %}">
+<body>
+<div class="body1">
+    <div class="container">
+        <h2>Extracurricular Activity Form</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="first_name">First Name:</label>
+                <input type="text" id="first_name" name="first_name" placeholder="Enter your first name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+
+            <div class="form-group">
+                <label for="programme">Programme:</label>
+                <input type="text" id="programme" name="programme" placeholder="Enter your programme" required>
+            </div>
+
+            <div class="form-group">
+                <label for="event_name">Event Name:</label>
+                <input type="text" id="event_name" name="event_name" placeholder="Enter the event name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="certificate_image">Certificate Image:</label>
+                <input type="file" id="certificate_image" name="certificate_image" accept="image/*" required>
+            </div>
+
+            <div class="form-group">
+                <label for="result">Result:</label>
+                <input type="text" id="result" name="result" placeholder="E.g., Winner, Runner-up, Participant" required>
+            </div>
+
+            <button type="submit">Save</button>
+        </form>
+    </div>
+
+    <div class="container">
+        <h2>Extracurricular Activities</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Date of Birth</th>
+                    <th>Programme</th>
+                    <th>Event Name</th>
+                    <th>Result</th>
+                    <th>Certificate</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for activity in activities %}
+                <tr>
+                    <td>{{ activity.first_name }}</td>
+                    <td>{{ activity.dob }}</td>
+                    <td>{{ activity.programme }}</td>
+                    <td>{{ activity.event_name }}</td>
+                    <td>{{ activity.result }}</td>
+                    <td>
+                        {% if activity.certificate_image %}
+                            <img src="{{ activity.certificate_image.url }}" alt="Certificate">
+                        {% else %}
+                            <span class="no-data">No Image</span>
+                        {% endif %}
+                    </td>
+                    <td class="action-buttons">
+                        <a href="{% url 'update_activity' activity.pk %}" class="edit-btn">Update</a>
+                        <a href="{% url 'delete_activity' activity.pk %}" class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+{% endblock %}
+</html>

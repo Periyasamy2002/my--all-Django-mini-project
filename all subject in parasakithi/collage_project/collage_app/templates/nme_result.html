@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NME Paper Details</title>
+</head>
+
+
+{% extends 'navbar_2.html' %}
+{% load static %}  <!-- Load Static Files -->
+
+{% block title %} Admin Login {% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{% static 'nme_result.css' %}">
+
+<body>
+    <div class="body1" id="nme">
+    <!-- Form to enter name and dob to search -->
+    <h1>Search NME Paper Details</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required><br><br>
+        
+        <button type="submit">Submit</button>
+    </form>
+
+    <br>
+
+    <!-- Displaying the NME paper details -->
+    {% if nme_details %}
+        <h2>NME Paper Details:</h2>
+        <p><strong>Name:</strong> {{ nme_details.name }}</p>
+        <p><strong>Roll Number:</strong> {{ nme_details.roll_no }}</p>
+        <p><strong>Date of Birth:</strong> {{ nme_details.dob }}</p>
+        <p><strong>Paper Name:</strong> {{ nme_details.paper_name }}</p>
+        <p><strong>NME Details:</strong> {{ nme_details.nme_details }}</p>
+    {% elif error_message %}
+        <p>{{ error_message }}</p>
+    {% endif %}
+
+    <br>
+    <a href="#nme">Go back to input form</a>
+</div>
+</body>
+</html>
+{% endblock %}

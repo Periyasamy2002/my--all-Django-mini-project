@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Converter</title>
+    <link rel="stylesheet" href="{% static 'converter/style.css' %}">
+</head>
+<body>
+    <h1>Upload a File to Convert</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Select File:</label>
+        <input type="file" name="file" required>
+
+        <label>Convert To:</label>
+        <select name="convert_to" required>
+            <option value="pdf">PDF</option>
+            <option value="docx">Word</option>
+            <option value="txt">Text</option>
+            <option value="jpg">Image</option>
+        </select>
+
+        <button type="submit">Convert</button>
+    </form>
+
+    {% if converted_file %}
+        <p>Converted File: <a href="/media/{{ converted_file }}" download>Download</a></p>
+    {% endif %}
+</body>
+</html>

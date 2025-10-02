@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{% static 'admin_panel.css'%}">
+</head>
+
+
+<body>
+    <header class="header">
+        <a href="#" class="Logo">Admin</a>
+        <div class="navbar">
+            <a class="btn" href="{% url 'personal_form' %}">Personal Details</a>
+            <a class="btn" href="{% url 'attendance_list' %}">Attendance Details</a>
+            <a class="btn" href="{% url 'save_marks'%}"> Student mark</a>
+            <a class="btn" href="{% url 'input_form' %}">Extra curricular Activitives</a>
+            <a class="btn" href="{% url 'nme_input' %}">NME</a>
+        </div>
+        <a class="btn1" href="{% url 'admin_logout' %}">Logout</a>
+        <a class="btn2" href="{% url 'add_admin' %}">Add Admin</a>
+
+
+    </header>
+    {% block body %}
+
+{% endblock %}
+
+</body>

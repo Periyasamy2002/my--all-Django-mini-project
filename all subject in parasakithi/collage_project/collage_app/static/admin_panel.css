@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    
+    /* Added base font size */
+
+}
+
+body {
+    min-height: 100vh;
+    /* background: url('./image/butterfly-fairies-7680x4320-17273.jpg') no-repeat center center/cover; */
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 100px;
+    background: rgba(0, 0, 0, 0.5);
+    /* Semi-transparent background for visibility */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.Logo {
+    font-size: 32px;
+    color: #6aec50;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.navbar {
+    display: flex;
+    gap: 40px;
+}
+
+.navbar a {
+    font-size: 18px;
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+    /* Shadow for better contrast */
+}
+
+.navbar a:hover {
+    color: #0ef;
+}
+
+.navbar a::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.navbar a:hover::before {
+    width: 100%;
+    background: #0ef;
+}
+
+#clas {
+    color: aqua;
+    text-align: center;
+    margin-top: 100px;
+    font-size: 30px;
+}
+
+.btn {
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-sizing: border-box;
+    padding: 10px;
+}
+
+.btn1 {
+    position: absolute;
+    color: #080808;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 500;
+    right: 100px;
+    top: 0px;
+    background-color: aqua;
+    padding: 5px 10px;
+    border-radius: 0px 0px 20px 20px;
+}
+.btn2 {
+    position: absolute;
+    color: #000000;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 500;
+    right: 0px;
+    top: 1px;
+    background-color: aqua;
+    padding: 3px 10px;
+    border-radius: 0px 0px 0px 20px;
+}

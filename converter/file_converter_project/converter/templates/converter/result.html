@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversion Result</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+            padding: 50px;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+            color: #4a4a4a;
+            transition: background 0.5s ease-in-out;
+            animation: backgroundAnimation 10s infinite alternate;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 10%, transparent 10%);
+            background-size: 50px 50px;
+            animation: ripple 6s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+        }
+
+        @keyframes backgroundAnimation {
+            0% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.2);
+            }
+            100% {
+                filter: brightness(1);
+            }
+        }
+
+        h2 {
+            color: #ff6f61;
+            font-size: 2.5em;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        a.download-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #ff6f61;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        a.download-link:hover {
+            background-color: #e55b50;
+            transform: scale(1.1);
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h2>✅ File Converted Successfully!</h2>
+
+    {% if convert_to == "jpg" %}
+        <p>Your images are saved in a folder:</p>
+        <p>Check the output folder on the server: <strong>{{ converted_file }}</strong></p>
+    {% else %}
+        <p>Your converted file is ready:</p>
+        <a class="download-link" href="/media/{{ converted_file }}" download>
+            Download {{ converted_file }}
+        </a>
+    {% endif %}
+
+    </div>
+</body>
+</html>

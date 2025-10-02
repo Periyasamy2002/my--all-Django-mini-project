@@ -1,0 +1,235 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    
+    /* Added base font size */
+
+}
+.body1 {
+    position: relative;
+    top: 55px;
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    color: #40d4e7;
+    margin-bottom: 2px;
+}
+
+form {
+    background-color: rgb(240, 241, 247);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    max-width: 100%;
+}
+
+label {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    display: inline-block;
+    margin-left: 10px;
+}
+/* Input Fields */
+input[type="text"],
+input[type="date"] {
+transition: all 0.3s ease-in-out;
+}
+
+input[type="text"],
+input[type="date"] {
+    width:90%;
+    padding: 7px;
+    margin: 5px 0;
+    margin-left: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+    border-color: #40d4e7;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #40d4e7;
+    color: white;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #40d4e7;
+}
+
+button:active {
+    background-color: #40d4e7;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 15px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.success {
+    background-color: #d4edda;
+    color: #40d4e7;
+}
+
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+/* sada */
+/* General Body Styling */
+
+
+/* Animated Container */
+.container {
+background: #fff;
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+width: 450px;
+text-align: center;
+animation: fadeIn 0.8s ease-in-out;
+}
+
+.container1{
+    margin-top: 300px;
+}
+
+/* Title Animation */
+h1 {
+animation: slideIn 1s ease-in-out;
+}
+
+
+
+/* Focus Effect */
+input:focus {
+border-color: #2a9df4;
+box-shadow: 0 0 10px rgba(42, 157, 244, 0.5);
+outline: none;
+}
+
+/* Submit Button */
+button {
+padding: 12px;
+background: #2a9df4;
+color: white;
+font-size: 1.1rem;
+border: none;
+border-radius: 6px;
+cursor: pointer;
+transition: transform 0.2s ease-in-out, background 0.3s ease-in-out;
+}
+
+/* Hover & Active Effect */
+button:hover {
+background: #1c7fc1;
+transform: scale(1.05);
+}
+button:active {
+background: #0f6b9d;
+}
+
+/* Success & Error Message */
+.message {
+padding: 12px;
+border-radius: 6px;
+margin-top: 15px;
+font-size: 1rem;
+text-align: center;
+animation: fadeIn 1s ease-in-out;
+}
+
+.success {
+background: #d4edda;
+color: #155724;
+}
+
+.error {
+background: #f8d7da;
+color: #721c24;
+}
+
+/* Table Styling */
+table {
+width: 100%;
+background-color: #ccc;
+border-collapse: collapse;
+margin-top: 40px;
+animation: slideUp 0.8s ease-in-out;
+}
+
+th, td {
+padding: 12px;
+border: 1px solid #ddd;
+text-align: center;
+}
+
+th {
+background: #2a9df4;
+color: white;
+}
+
+/* Row Hover Effect */
+tr:hover {
+background: rgba(42, 157, 244, 0.1);
+transition: background 0.3s ease-in-out;
+}
+
+/* Update & Delete Buttons */
+.update-btn {
+background: #28a745;
+}
+.delete-btn {
+background: #dc3545;
+}
+.update-btn:hover {
+background: #218838;
+}
+.delete-btn:hover {
+background: #c82333;
+}
+
+/* Animations */
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(-10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+from { opacity: 0; transform: translateX(-30px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}

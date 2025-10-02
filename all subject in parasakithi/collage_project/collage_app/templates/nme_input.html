@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enter NME Paper Details</title>
+</head>
+
+{% extends 'admin_panel.html' %}  
+{% block body %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'nme_input.css' %}">
+<body>
+ <div class="body1">
+    <div class="conteiner">
+    <h1>Enter NME Paper Details</h1>
+    
+    <!-- Form to input name, dob, roll number, and paper name -->
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required><br><br>
+
+        <label for="roll_no">Roll Number:</label>
+        <input type="text" id="roll_no" name="roll_no" required><br><br>
+
+        <label for="paper_name">Paper Name:</label>
+        <input type="text" id="paper_name" name="paper_name" required><br><br>
+       <div class="btn" style="text-align: center; ">
+        <button style="width: 50%;" type="submit">Save Data</button></div>
+    </form>
+
+    <!-- Display success or error messages -->
+    {% if success_message %}
+        <div style="color: green;">
+            <p>{{ success_message }}</p>
+        </div>
+    {% endif %}
+
+    {% if error_message %}
+        <div style="color: red;">
+            <p>{{ error_message }}</p>
+        </div>
+    {% endif %}
+
+</div>
+
+<div class="conteiner1" style="margin-left: 30px; margin-top: 100px; border-radius: 20px;">
+    <h2 style="text-align: center;">Saved NME Paper Details</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Date of Birth</th>
+                <th>Roll Number</th>
+                <th>Paper Name</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for paper in papers %}
+                <tr>
+                    <td>{{ paper.name }}</td>
+                    <td>{{ paper.dob }}</td>
+                    <td>{{ paper.roll_no }}</td>
+                    <td>{{ paper.paper_name }}</td>
+                    <td><a href="{% url 'update_nme' paper.id %}"><button>Update</button></a></td>
+                    <td><a href="{% url 'delete_nme' paper.id %}"><button>Delete</button></a></td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6">No records available.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div> 
+</div>
+</body>
+</html>
+{% endblock %}

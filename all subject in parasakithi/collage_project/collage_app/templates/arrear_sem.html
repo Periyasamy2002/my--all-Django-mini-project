@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% extends 'navbar_2.html' %}
+{% load static %}  <!-- Load Static Files -->
+
+{% block title %} Student Arrear Results {% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{% static 'arrear.css' %}">
+
+       
+</head>
+<body>
+    <div class="body1">
+ 
+    <form method="POST">
+        <h2>Check Arrear Subjects</h2>
+        {% csrf_token %}
+        
+        <label for="roll_number">Roll Number:</label>
+        <input type="text" id="roll_number" name="roll_number" required>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required>
+
+        <label for="semester">Semester:</label>
+        <select id="semester" name="semester" required>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+        </select>
+
+        <button type="submit">Check Arrears</button>
+    </form>
+
+    {% if result %}
+    <h3>Arrears for {{ result.student.name }} ({{ result.student.student_id }})</h3>
+    
+    {% if arrear_subjects %}
+    <p class="arrear"><strong>These subjects have marks below 40:</strong></p>
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+        </tr>
+        {% for subject, marks in arrear_subjects.items %}
+        <tr>
+            <td>{{ subject }}</td>
+            <td class="arrear">{{ marks }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p class="no-arrear">No arrears! All subjects have marks 40 or above.</p>
+    {% endif %}
+
+    {% elif error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+</div>
+{% endblock %}
+</body>
+</html>
+
+
+
+
+

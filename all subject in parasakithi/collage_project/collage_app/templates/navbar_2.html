@@ -1,0 +1,40 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{% static 'navbar2.css' %}">
+
+</head>
+
+<body>
+  <header class="header">
+    <a href="#" class="logo">shadow</a>
+    <span></span>
+    <nav class="navbar">
+      <a class="btn2" href="{% url 'personal_details' %}">Personal Details</a>
+      <a class="btn2" href="{% url 'attendance_result'%}">Attendance Details</a>
+      <a class="btn2" href="{% url 'check_result' %}">Result</a>
+      <a class="btn2" href="{% url 'check_arrear' %}">Arrear List</a>
+      <a class="btn2" href="{% url 'extra_result' %}">Extra curricular Activitives</a>
+      <a class="btn2" href="{% url 'nme_result' %}">NME</a>
+      
+    </nav>
+    <a class="btn1" href="{% url 'admin_logout' %}">Admin</a>
+</header>
+<div class="back_video">
+  <video src="{% static 'video/blue-abstract-hexagon.1920x1080.mp4' %}" autoplay muted loop style="object-fit: cover; width: 100%; height: 100%; z-index: -20; position: absolute;"></video>
+</div>
+<div class="back_video">
+  <video src="{% static 'video/blue-abstract-hexagon.1920x1080.mp4' %}" autoplay muted loop style="object-fit: cover; width: 100%; height: 100%; z-index: -20; position: absolute;"></video>
+</div>
+<!-- partial -->
+{% block body %}
+
+{% endblock %}
+  
+</body>
+</html>

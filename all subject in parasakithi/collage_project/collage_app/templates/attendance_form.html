@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'admin_panel.html' %}  
+{% block body %}
+{% load static %}
+   
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Form</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+    
+</head>
+
+<link rel="stylesheet" href="{% static 'attendance_from.css' %}">
+<body>
+    <div class="container">
+        <h2>Attendance Form</h2>
+        <form method="post" action="">
+            <!-- CSRF Token for Django -->
+            {% csrf_token %}
+
+            <!-- Input for Name -->
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br><br>
+
+            <!-- Input for Date of Birth -->
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="date_of_birth" required><br><br>
+
+            <!-- Input for Programme -->
+            <label for="programme">Programme:</label>
+            <input type="text" id="programme" name="programme" required><br><br>
+
+            <!-- Input for Number of Attended Days -->
+            <label for="attended_days">Number of Attended Days:</label>
+            <input type="number" id="attended_days" name="attended_days" min="0" max="90" required><br><br>
+
+            <!-- Submit Button -->
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <br>
+
+    <div class="container2">
+        <table>
+            {% if attendance_list %}
+            <h3>Attendance Details</h3>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Date of Birth</th>
+                    <th>Programme</th>
+                    <th>Attended Days</th>
+                    <th>Attendance Percentage</th>
+                    <th>Eligibility</th>
+                    <th>Actions</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for attendance in attendance_list %}
+                <tr>
+                    <td>{{ attendance.name }}</td>
+                    <td>{{ attendance.date_of_birth }}</td>
+                    <td>{{ attendance.programme }}</td>
+                    <td>{{ attendance.attended_days }}</td>
+                    <td>{{ attendance.percentage|floatformat:1 }}%</td>
+
+
+                    <td>
+                        {% if attendance.is_eligible_for_exam %}
+                        <span class="green">Eligible</span>
+                        {% else %}
+                        <span class="red">Not Eligible</span>
+                        {% endif %}
+                    </td>
+                    <td><a href="{% url 'update_attendance' attendance.id %}"><button>Update</button></a></td>
+                    <td><a href="{% url 'delete_attendance' attendance.id %}"><button>Delete</button></a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            {% endif %}
+        </table>
+    </div>
+    {% endblock %}
+</body>
+
+
+</html>

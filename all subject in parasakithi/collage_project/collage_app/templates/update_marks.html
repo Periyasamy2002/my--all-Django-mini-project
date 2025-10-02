@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Marks for {{ student.name }}</title>
+    <style>
+        /* Reset default styles */
+        .body1 { /* Deep Royal Blue */
+    color: #ffffff; /* White Text */
+    font-family: Arial, sans-serif;
+    margin-top: 90px;
+}
+
+
+h1, h2 {
+color: #0a1f44;
+display: block;
+margin-top: 70px;
+padding: 20px;
+}
+
+form {
+background: white;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+label {
+color:#0a1f44 ;
+display: inline-block;
+width: 250px;
+font-weight: bold;
+margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+width: 200px;
+padding: 5px;
+margin-bottom: 10px;
+border: 1px solid #ccc;
+border-radius: 5px;
+color: black;
+}
+
+h2 {
+width: 100%;
+border-bottom: 2px solid #333;
+padding-bottom: 5px;
+margin-top: 20px;
+}
+
+/* Arrange three subjects per row */
+.contenar {
+display: flex;
+flex-wrap: wrap;
+gap: 20px;
+border: 1px solid #ccc;
+padding: 15px;
+margin-bottom: 15px;
+border-radius: 5px;
+background-color: #f9f9f9;
+}
+
+.subject {
+display: flex;
+align-items: center;
+width: 48%; /* Two columns */
+}
+
+.subject label {
+flex: 1;
+font-weight: bold;
+min-width: 180px; /* Adjust label width */
+}
+
+.subject input {
+flex: 1;
+padding: 5px;
+border: 1px solid #ccc;
+border-radius: 4px;
+}
+
+button {
+background: #007BFF;
+color: white;
+border: none;
+padding: 10px 20px;
+border-radius: 5px;
+cursor: pointer;
+font-size: 16px;
+}
+
+button:hover {
+background: #0056b3;
+}
+    </style>
+</head>
+<body>
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Update Marks</title>
+        <style>
+            /* Include your CSS styles here for animation, inputs, etc. */
+            /* (same as before, you can adjust it) */
+        </style>
+    </head>
+    <body>
+        
+        <div class="body1">
+
+        <h2>Update Marks for {{ student.name }}</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" value="{{ student.name }}" required><br><br>
+        
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" value="{{ student.dob|date:'Y-m-d' }}" required><br><br>
+        
+            <h3>Marks</h3>
+            <table border="1">
+                <div class="subject">
+                    <label for="">Subject</label>
+                    <label for="">Marks</label> 
+                </div><br>
+                {% for field in fields %}
+                <div class="subject">
+                    <label for="">{{ field.label }}</label>  <!-- Use preformatted field label -->
+                    <input type="number" name="{{ field.name }}" value="{{ field.value }}">       
+                </div><br>
+                {% endfor %}
+            </table>
+        
+            <br>
+            <button type="submit">Update Marks</button>
+            <a href="{% url 'save_marks' %}">Cancel</a>
+        </form>
+    </div>
+
+</body>
+</html>
